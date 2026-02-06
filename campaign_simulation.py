@@ -302,7 +302,7 @@ def render_sidebar():
         key="sim_initial_capacity",
         help="Enter capacity in full amount (e.g., 100000000 for 100M)"
     )
-    st.caption(f"≈ ${initial_capacity/1_000_000:.1f}M")
+    st.caption(f"≈ \\${initial_capacity/1_000_000:.1f}M")
 
     final_capacity = st.number_input(
         "Final Capacity",
@@ -313,7 +313,7 @@ def render_sidebar():
         key="sim_final_capacity",
         help="Enter capacity in full amount (e.g., 200000000 for 200M)"
     )
-    st.caption(f"≈ ${final_capacity/1_000_000:.1f}M")
+    st.caption(f"≈ \\${final_capacity/1_000_000:.1f}M")
 
     campaign_duration = st.number_input(
         "Campaign Duration (days)",
@@ -341,7 +341,7 @@ def render_main_content(initial_capacity, final_capacity, campaign_duration, epo
     initialize_campaigns()
 
     st.markdown("### Simulate multiple incentive campaigns")
-    st.markdown(f"**Capacity:** ${initial_capacity/1_000_000:.1f}M → ${final_capacity/1_000_000:.1f}M | **Duration:** {campaign_duration} days | **Epoch:** {epoch_hours}h")
+    st.markdown(f"**Capacity:** \\${initial_capacity/1_000_000:.1f}M → \\${final_capacity/1_000_000:.1f}M | **Duration:** {campaign_duration} days | **Epoch:** {epoch_hours}h")
 
     # Check if global parameters changed (trigger re-simulation)
     if 'last_sim_params' not in st.session_state:
@@ -437,9 +437,9 @@ def render_main_content(initial_capacity, final_capacity, campaign_duration, epo
                             key=f"sim_campaign_budget_{i}"
                         )
                         if budget >= 1_000_000:
-                            st.caption(f"≈ ${budget/1_000_000:.2f}M")
+                            st.caption(f"≈ \\${budget/1_000_000:.2f}M")
                         elif budget >= 1_000:
-                            st.caption(f"≈ ${budget/1_000:.1f}K")
+                            st.caption(f"≈ \\${budget/1_000:.1f}K")
 
                     with col_right:
                         current_type = get_campaign_type_display(campaign['type'])

@@ -230,7 +230,7 @@ def render_sidebar():
                 format="%.0f",
                 key="comp_budget_fixed"
             )
-            st.caption(f"≈ ${fixed_value/1_000:.0f}K")
+            st.caption(f"≈ \\${fixed_value/1_000:.0f}K")
         elif fixed_var == "Capacity":
             fixed_value = st.number_input(
                 "Capacity:",
@@ -240,7 +240,7 @@ def render_sidebar():
                 format="%.0f",
                 key="comp_capacity_fixed"
             )
-            st.caption(f"≈ ${fixed_value/1_000_000:.1f}M")
+            st.caption(f"≈ \\${fixed_value/1_000_000:.1f}M")
         else:  # Rate
             fixed_value = st.number_input(
                 "Annual Rate (%):",
@@ -290,10 +290,10 @@ def render_single_variable_mode(duration):
         col1, col2, col3, col4 = st.columns(4)
         with col1:
             cap_min = st.number_input("Capacity Min", value=10_000_000.0, min_value=0.0, step=10_000_000.0, format="%.0f", key="comp_cap_min")
-            st.caption(f"${cap_min/1_000_000:.0f}M")
+            st.caption(f"\\${cap_min/1_000_000:.0f}M")
         with col2:
             cap_max = st.number_input("Capacity Max", value=100_000_000.0, min_value=cap_min, step=10_000_000.0, format="%.0f", key="comp_cap_max")
-            st.caption(f"${cap_max/1_000_000:.0f}M")
+            st.caption(f"\\${cap_max/1_000_000:.0f}M")
         with col3:
             rate_min = st.number_input("Rate Min (%)", value=1.0, min_value=0.01, step=0.5, key="comp_rate_min")
         with col4:
@@ -306,10 +306,10 @@ def render_single_variable_mode(duration):
         col1, col2, col3, col4 = st.columns(4)
         with col1:
             budget_min = st.number_input("Budget Min", value=50_000.0, min_value=0.0, step=10_000.0, format="%.0f", key="comp_budget_min")
-            st.caption(f"${budget_min/1_000:.0f}K")
+            st.caption(f"\\${budget_min/1_000:.0f}K")
         with col2:
             budget_max = st.number_input("Budget Max", value=500_000.0, min_value=budget_min, step=50_000.0, format="%.0f", key="comp_budget_max")
-            st.caption(f"${budget_max/1_000:.0f}K")
+            st.caption(f"\\${budget_max/1_000:.0f}K")
         with col3:
             rate_min = st.number_input("Rate Min (%)", value=1.0, min_value=0.01, step=0.5, key="comp_rate_min2")
         with col4:
@@ -322,16 +322,16 @@ def render_single_variable_mode(duration):
         col1, col2, col3, col4 = st.columns(4)
         with col1:
             budget_min = st.number_input("Budget Min", value=50_000.0, min_value=0.0, step=10_000.0, format="%.0f", key="comp_budget_min2")
-            st.caption(f"${budget_min/1_000:.0f}K")
+            st.caption(f"\\${budget_min/1_000:.0f}K")
         with col2:
             budget_max = st.number_input("Budget Max", value=500_000.0, min_value=budget_min, step=50_000.0, format="%.0f", key="comp_budget_max2")
-            st.caption(f"${budget_max/1_000:.0f}K")
+            st.caption(f"\\${budget_max/1_000:.0f}K")
         with col3:
             cap_min = st.number_input("Capacity Min", value=10_000_000.0, min_value=0.0, step=10_000_000.0, format="%.0f", key="comp_cap_min2")
-            st.caption(f"${cap_min/1_000_000:.0f}M")
+            st.caption(f"\\${cap_min/1_000_000:.0f}M")
         with col4:
             cap_max = st.number_input("Capacity Max", value=100_000_000.0, min_value=cap_min, step=10_000_000.0, format="%.0f", key="comp_cap_max2")
-            st.caption(f"${cap_max/1_000_000:.0f}M")
+            st.caption(f"\\${cap_max/1_000_000:.0f}M")
 
         var1_name, var1_range = "budget", (budget_min, budget_max)
         var2_name, var2_range = "capacity", (cap_min, cap_max)
@@ -359,7 +359,7 @@ def render_two_variables_mode(duration):
         col1, col2 = st.columns(2)
         with col1:
             capacity_input = st.number_input("Capacity:", value=50_000_000.0, min_value=0.0, step=10_000_000.0, format="%.0f", key="comp_capacity_input")
-            st.caption(f"${capacity_input/1_000_000:.1f}M")
+            st.caption(f"\\${capacity_input/1_000_000:.1f}M")
         with col2:
             rate_input = st.number_input("Annual Rate (%):", value=5.0, min_value=0.01, max_value=1000.0, step=0.5, format="%.2f", key="comp_rate_input")
 
@@ -368,17 +368,17 @@ def render_two_variables_mode(duration):
 
         col1, col2, col3 = st.columns([1, 2, 1])
         with col2:
-            st.metric("Calculated Budget", f"${result:,.0f}")
+            st.metric("Calculated Budget", f"\\${result:,.0f}")
             if result >= 1_000_000:
-                st.caption(f"≈ ${result/1_000_000:.2f}M")
+                st.caption(f"≈ \\${result/1_000_000:.2f}M")
             elif result >= 1_000:
-                st.caption(f"≈ ${result/1_000:.1f}K")
+                st.caption(f"≈ \\${result/1_000:.1f}K")
 
     elif calc_for == "Capacity":
         col1, col2 = st.columns(2)
         with col1:
             budget_input = st.number_input("Budget:", value=100_000.0, min_value=0.0, step=10_000.0, format="%.0f", key="comp_budget_input")
-            st.caption(f"${budget_input/1_000:.0f}K")
+            st.caption(f"\\${budget_input/1_000:.0f}K")
         with col2:
             rate_input = st.number_input("Annual Rate (%):", value=5.0, min_value=0.01, max_value=1000.0, step=0.5, format="%.2f", key="comp_rate_input2")
 
@@ -389,16 +389,16 @@ def render_two_variables_mode(duration):
         with col2:
             st.metric("Calculated Capacity", f"{result:,.0f}")
             if result >= 1_000_000:
-                st.caption(f"≈ ${result/1_000_000:.2f}M")
+                st.caption(f"≈ \\${result/1_000_000:.2f}M")
 
     else:  # Rate
         col1, col2 = st.columns(2)
         with col1:
             budget_input = st.number_input("Budget:", value=100_000.0, min_value=0.0, step=10_000.0, format="%.0f", key="comp_budget_input2")
-            st.caption(f"${budget_input/1_000:.0f}K")
+            st.caption(f"\\${budget_input/1_000:.0f}K")
         with col2:
             capacity_input = st.number_input("Capacity:", value=50_000_000.0, min_value=0.0, step=10_000_000.0, format="%.0f", key="comp_capacity_input2")
-            st.caption(f"${capacity_input/1_000_000:.1f}M")
+            st.caption(f"\\${capacity_input/1_000_000:.1f}M")
 
         result = calculate_rate(budget_input, capacity_input, duration)
         result_pct = result * 100
