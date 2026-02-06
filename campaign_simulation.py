@@ -341,7 +341,7 @@ def render_main_content(initial_capacity, final_capacity, campaign_duration, epo
     initialize_campaigns()
 
     st.markdown("### Simulate multiple incentive campaigns")
-    st.markdown(f"**Capacity:** \${initial_capacity/1_000_000:.1f}M → \${final_capacity/1_000_000:.1f}M | **Duration:** {campaign_duration} days | **Epoch:** {epoch_hours}h")
+    st.markdown(f"**Capacity:** ${initial_capacity/1_000_000:.1f}M → ${final_capacity/1_000_000:.1f}M | **Duration:** {campaign_duration} days | **Epoch:** {epoch_hours}h")
 
     # Check if global parameters changed (trigger re-simulation)
     if 'last_sim_params' not in st.session_state:
